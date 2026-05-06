@@ -1,14 +1,20 @@
 // Database Configuration
 const mysql = require('mysql2/promise');
+require('dotenv').config();
 
-const pool = mysql.createPool({
-    host: 'localhost',
-    user: 'root',
-    password: 'root', // Change to your MySQL password if needed
-    database: 'car_rental_db',
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0
-});
+const poolConfig = process.env.DATABASE_URL
+  ? process.env.DATABASE_URL
+  : {
+      host: process.env.DB_HOST || 'localhost',
+      user: process.env.DB_USER || 'root',
+      password: process.env.DB_PASSWORD || 'root',
+      database: process.env.DB_NAME || 'car_rental_db',
+      port: Number(process.env.DB_PORT || 3306),
+      waitForConnections: true,
+      connectionLimit: 10,
+      queueLimit: 0
+    };
+
+const pool = mysql.createPool(poolConfig);
 
 module.exports = pool;

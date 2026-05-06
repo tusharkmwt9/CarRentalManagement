@@ -3,11 +3,25 @@
   "version": "1.0.0",
   "description": "A complete full-stack web application for managing car rental operations with customers, inventory, reservations, payments, and invoices.",
   "main": "index.js",
+  "type": "commonjs",
   "scripts": {
+    "start": "cd backend && npm install && npm start",
+    "dev": "cd backend && npm install && npm run dev",
+    "build": "cd frontend && npm install && npm run build",
+    "vercel-build": "node vercel-build.js",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "mysql2": "^3.6.0",
+    "serverless-http": "^3.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.20"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs"
+  "license": "ISC"
 }
