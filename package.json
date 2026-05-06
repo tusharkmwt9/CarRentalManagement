@@ -1,0 +1,13 @@
+{
+  "name": "car-rental-management",
+  "version": "1.0.0",
+  "description": "A complete full-stack web application for managing car rental operations with customers, inventory, reservations, payments, and invoices.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

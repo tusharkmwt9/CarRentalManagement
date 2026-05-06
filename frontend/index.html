@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SANWARIYA RENTALS - Car Rental Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h1>SANWARIYA RENTALS</h1>
+                <p>Rental Management</p>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="customers">👥 Customers</button>
+                <button class="nav-btn" data-tab="cars">🚗 Fleet</button>
+                <button class="nav-btn" data-tab="reservations">📅 Reservations</button>
+                <button class="nav-btn" data-tab="payments">💳 Payments</button>
+                <button class="nav-btn" data-tab="invoices">📄 Invoices</button>
+            </nav>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <h2 id="page-title">👥 Customers Management</h2>
+                <div class="header-info">
+                    <span id="server-status" class="status-indicator">● Connecting...</span>
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customers" class="tab-content active">
+                <div class="section-card">
+                    <h3>➕ Add New Customer</h3>
+                    <form id="customerForm" class="form-grid">
+                        <input type="text" id="custName" placeholder="Full Name" required>
+                        <input type="email" id="custEmail" placeholder="Email Address" required>
+                        <input type="tel" id="custPhone" placeholder="Phone Number">
+                        <input type="text" id="custAddress" placeholder="Address">
+                        <button type="submit" class="btn btn-primary">Add Customer</button>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h3>📊 Customers List</h3>
+                    <div id="customersTable" class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Address</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cars Tab -->
+            <div id="cars" class="tab-content">
+                <div class="section-card">
+                    <h3>🚗 Add New Vehicle</h3>
+                    <form id="carForm" class="form-grid">
+                        <input type="text" id="carModel" placeholder="Model (e.g., Civic)" required>
+                        <input type="text" id="carMake" placeholder="Make (e.g., Honda)" required>
+                        <input type="number" id="carYear" placeholder="Year (e.g., 2023)" required>
+                        <input type="number" id="carRate" placeholder="Daily Rate ($)" step="0.01" required>
+                        <label>
+                            <input type="checkbox" id="carAvailable" checked>
+                            Available
+                        </label>
+                        <button type="submit" class="btn btn-primary">Add Vehicle</button>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h3>🔧 Fleet Inventory</h3>
+                    <div id="carsTable" class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Model</th>
+                                    <th>Make</th>
+                                    <th>Year</th>
+                                    <th>Daily Rate</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="carsList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reservations Tab -->
+            <div id="reservations" class="tab-content">
+                <div class="section-card">
+                    <h3>📅 Create Reservation</h3>
+                    <form id="reservationForm" class="form-grid">
+                        <select id="resCustomer" required>
+                            <option value="">Select Customer</option>
+                        </select>
+                        <select id="resCar" required>
+                            <option value="">Select Car</option>
+                        </select>
+                        <input type="date" id="resStartDate" required>
+                        <input type="date" id="resEndDate" required>
+                        <button type="submit" class="btn btn-primary">Create Reservation</button>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h3>📋 Active Reservations</h3>
+                    <div id="reservationsTable" class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Res ID</th>
+                                    <th>Customer</th>
+                                    <th>Car Model</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Days</th>
+                                    <th>Cost</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservationsList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payments Tab -->
+            <div id="payments" class="tab-content">
+                <div class="section-card">
+                    <h3>💰 Record Payment</h3>
+                    <form id="paymentForm" class="form-grid">
+                        <select id="payReservation" required>
+                            <option value="">Select Reservation</option>
+                        </select>
+                        <input type="number" id="payAmount" placeholder="Amount ($)" step="0.01" required>
+                        <input type="date" id="payDate" required>
+                        <select id="payMethod">
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Debit Card">Debit Card</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                        <button type="submit" class="btn btn-primary">Record Payment</button>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h3>💳 Payment History</h3>
+                    <div id="paymentsTable" class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Payment ID</th>
+                                    <th>Customer</th>
+                                    <th>Car</th>
+                                    <th>Amount</th>
+                                    <th>Payment Date</th>
+                                    <th>Method</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices Tab -->
+            <div id="invoices" class="tab-content">
+                <div class="section-card">
+                    <h3>📝 Generate Invoice</h3>
+                    <form id="invoiceForm" class="form-grid">
+                        <select id="invPayment" required>
+                            <option value="">Select Payment</option>
+                        </select>
+                        <input type="date" id="invDate" required>
+                        <input type="number" id="invAmount" placeholder="Total Amount ($)" step="0.01" required>
+                        <textarea id="invDetails" placeholder="Invoice Details" rows="2"></textarea>
+                        <button type="submit" class="btn btn-primary">Generate Invoice</button>
+                    </form>
+                </div>
+
+                <div class="section-card">
+                    <h3>📄 Invoice Records</h3>
+                    <div id="invoicesTable" class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Invoice ID</th>
+                                    <th>Customer</th>
+                                    <th>Car</th>
+                                    <th>Amount</th>
+                                    <th>Invoice Date</th>
+                                    <th>Payment Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoicesList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Alerts -->
+    <div id="alertModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="alertMessage"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+# Dependencies
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# Production build files (rebuild on Vercel)
+build/
+dist/
+
+# Environment files (use Vercel dashboard instead)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+CHANGELOG.md
+docs/
+
+# Config files (keep specific ones)
+.eslintignore
+.prettierignore
+.editorconfig
+
+# OS
+Thumbs.db
+*.orig
+
+# Logs
+logs/
+*.log
+
+# Database backups
+database/backups/
+
+# Cache
+.cache/
+.eslintcache
+
+# Uploads (managed separately)
+backend/uploads/
+
+# Tests
+__tests__/
+*.test.js
+*.spec.js
